@@ -29,3 +29,14 @@ func (c *Client) fetch(ctx context.Context, url string, v any) error {
 
 	return json.NewDecoder(res.Body).Decode(v)
 }
+func (c *Client) FetchPokemon(ctx context.Context, id int, v any) error {
+	return c.fetch(ctx, fmt.Sprintf("%s/pokemon/%d", c.baseURL,id), v)
+}
+
+func (c *Client) FetchSpecies(ctx context.Context, id int, v any) error {
+	return c.fetch(ctx, fmt.Sprintf("%s/pokemon-species/%d", c.baseURL, id), v)
+}
+
+func (c *Client) FetchEvolution(ctx context.Context, url string, v any) error {
+	return c.fetch(ctx, url, v)
+}
