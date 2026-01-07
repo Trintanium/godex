@@ -6,11 +6,13 @@ type PokemonAPI struct {
 	Height int    `json:"height"`
 	Weight int    `json:"weight"`
 	Types  []struct {
+		Slot int `json:"slot"`
 		Type struct {
 			Name string `json:"name"`
 		} `json:"type"`
 	} `json:"types"`
 }
+
 
 type Pokemon struct {
 	ID     int      `json:"id"`

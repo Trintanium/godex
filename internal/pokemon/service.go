@@ -27,7 +27,7 @@ func (s *Service) GetByID (ctx context.Context, id int) (Pokemon, error) {
 	}
 
 	var api PokemonAPI
-	if err := s.client.FetchSpecies(ctx, id, &api); err!=nil {
+	if err := s.client.FetchPokemon(ctx, id, &api); err!=nil {
 		return Pokemon{}, ErrNotFound
 	}
 
@@ -57,10 +57,11 @@ func (s *Service) GetEvolution(ctx context.Context, id int) (EvolutionNode, erro
 
 
 func mapPokemon(api PokemonAPI) Pokemon {
-	var types []string
+	types := []string{}
 	for _, t := range api.Types {
 		types = append(types, t.Type.Name)
 	}
+
 	return Pokemon{
 		ID:     api.ID,
 		Name:   api.Name,
@@ -69,6 +70,8 @@ func mapPokemon(api PokemonAPI) Pokemon {
 		Types:  types,
 	}
 }
+
+
 
 func parseEvolution(n EvolutionNodeAPI) EvolutionNode {
 	node := EvolutionNode{Name: n.Species.Name}
