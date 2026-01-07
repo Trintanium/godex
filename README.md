@@ -1,0 +1,2 @@
+# godex
+Pokedex From GOLANG
